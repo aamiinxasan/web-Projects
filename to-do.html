@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To Do App</title>
+<style>
+body{
+  font-family:sans-serif;
+  text-align:center;
+}
+input{
+  padding:10px;
+  width:200px;
+}
+button{
+  padding:10px;
+}
+li{
+  margin:10px;
+}
+.done{
+  text-decoration:line-through;
+}
+</style>
+</head>
+<body>
+
+<h2>To Do App</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addTask(){
+  let task = document.getElementById("task").value;
+  if(task === "") return;
+
+  let li = document.createElement("li");
+  li.textContent = task;
+
+  li.onclick = function(){
+    li.classList.toggle("done");
+  }
+
+  let del = document.createElement("button");
+  del.textContent = "X";
+  del.onclick = function(){
+    li.remove();
+  }
+
+  li.appendChild(del);
+  document.getElementById("list").appendChild(li);
+
+  document.getElementById("task").value = "";
+}
+</script>
+
+</body>
+</html>
